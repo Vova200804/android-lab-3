@@ -58,9 +58,10 @@ fun GreetingImage(
     from: String,
     modifier: Modifier = Modifier,
 ) {
+    val image = painterResource(R.drawable.androidparty)
     Box(modifier = modifier.fillMaxSize()) {
         Image(
-            painter = painterResource(R.drawable.fireworks),
+            painter = image,
             contentDescription = null,
             modifier = Modifier.matchParentSize(),
             contentScale = ContentScale.Crop,
@@ -97,7 +98,7 @@ fun GreetingText(message: String, from: String, modifier: Modifier = Modifier) {
     }
 }
 
-@Preview(name = "Рисунок 2.32", showBackground = true, widthDp = 392, heightDp = 824)
+@Preview(name = "Happy Birthday", showBackground = true, widthDp = 392, heightDp = 824)
 @Composable
 private fun BirthdayCardPreview() {
     MaterialTheme { BirthdayCard() }

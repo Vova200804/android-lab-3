@@ -6,11 +6,11 @@
 
 ## Happy Birthday
 
-На открытке поздравление для Сэма и подпись «From Vladimir». В `GreetingImage` контейнер `Box` накладывает текст на изображение фейерверка. Режим `ContentScale.Crop` заполняет открытку с сохранением пропорций, а `alpha = 0.5f` делает фон светлее. Вокруг открытки и внутри неё оставлено по 8 dp.
+На открытке поздравление для Сэма и подпись «From Vladimir». В `GreetingImage` функция `painterResource` загружает фон `R.drawable.androidparty`, а контейнер `Box` размещает текст поверх него. Режим `ContentScale.Crop` заполняет открытку с сохранением пропорций, а `alpha = 0.5f` делает фон светлее. Вокруг открытки и внутри неё оставлено по 8 dp.
 
 В `GreetingText` поздравление выровнено по центру. Размер шрифта составляет 100 sp, высота строки — 116 sp. Подпись размером 36 sp выровнена по правому краю с отступом 16 dp.
 
-<img src="images/happybirthday.png" width="250" alt="Открытка Happy Birthday Sam с подписью From Vladimir на фоне фейерверка">
+<img src="images/happybirthday.png" width="250" alt="Открытка Happy Birthday Sam с подписью From Vladimir на фоне звёзд">
 
 ## Compose Article
 
@@ -38,7 +38,7 @@
 
 ## Ресурсы
 
-На открытке использован векторный фейерверк из `fireworks.xml`, нарисованный по образцу на рисунке 2.32. По [ссылке из методички](https://drive.google.com/file/d/1kBYKnNL7aUch3JbD0FiIXSkf7ibQhmKg/view?usp=sharing) доступен другой фон со звёздами.
+Фон [androidparty.png из задания](https://drive.google.com/file/d/1kBYKnNL7aUch3JbD0FiIXSkf7ibQhmKg/view?usp=sharing) помещён в `res/drawable-nodpi`, чтобы Android не масштабировал исходное изображение при загрузке в зависимости от плотности экрана.
 
 Иллюстрации статьи и экрана выполненных задач взяты из [Practice Problems](https://github.com/google-developer-training/basic-android-kotlin-compose-training-practice-problems). В соответствующих модулях в `src/main/assets/licenses` указаны источники и приложена лицензия Apache 2.0. Значок для визитки описан в `profile_mark.xml`.
 
