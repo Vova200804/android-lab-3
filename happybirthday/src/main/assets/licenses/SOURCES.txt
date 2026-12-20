@@ -1,5 +1,4 @@
-Ресурсы из учебного курса Android Basics with Compose, Google.
+Пример поздравления из учебного курса Android Basics with Compose, Google.
 https://github.com/google-developer-training/basic-android-kotlin-compose-birthday-card-app
-Изображение androidparty.png без изменений.
-Подпись на открытке изменена. Остальной текст из задания.
+Подпись изменена. Векторная иллюстрация fireworks.xml нарисована отдельно.
 Лицензия репозитория Apache 2.0 приложена в файле Apache-2.0.txt.

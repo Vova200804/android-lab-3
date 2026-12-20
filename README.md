@@ -38,13 +38,13 @@
 
 ## Ресурсы
 
-Для основного экрана в `fireworks.xml` нарисован векторный фейерверк по образцу на рисунке 2.32. По [ссылке из методички](https://drive.google.com/file/d/1kBYKnNL7aUch3JbD0FiIXSkf7ibQhmKg/view?usp=sharing) доступен другой фон со звёздами. Он сохранён в `drawable-nodpi/androidparty.png` и показан во втором предпросмотре `AndroidPartyPreview`.
+На открытке использован векторный фейерверк из `fireworks.xml`, нарисованный по образцу на рисунке 2.32. По [ссылке из методички](https://drive.google.com/file/d/1kBYKnNL7aUch3JbD0FiIXSkf7ibQhmKg/view?usp=sharing) доступен другой фон со звёздами.
 
-Исходный PNG открытки есть в проекте [Happy Birthday](https://github.com/google-developer-training/basic-android-kotlin-compose-birthday-card-app), а иллюстрации статьи и экрана выполненных задач — в [Practice Problems](https://github.com/google-developer-training/basic-android-kotlin-compose-training-practice-problems). В соответствующих модулях в `src/main/assets/licenses` указаны источники и приложена лицензия Apache 2.0. Значок для визитки описан в `profile_mark.xml`.
+Иллюстрации статьи и экрана выполненных задач взяты из [Practice Problems](https://github.com/google-developer-training/basic-android-kotlin-compose-training-practice-problems). В соответствующих модулях в `src/main/assets/licenses` указаны источники и приложена лицензия Apache 2.0. Значок для визитки описан в `profile_mark.xml`.
 
 ## Проверка
 
-Для всех пяти модулей проверены XML-файлы, соответствие пакетов настройкам Gradle и ссылки на строки и изображения из Kotlin. Все три исходных PNG совпадают с файлами по ссылкам из методички.
+Для всех пяти модулей проверены XML-файлы, соответствие пакетов настройкам Gradle и ссылки на строки и изображения из Kotlin. Иллюстрации для Compose Article и Task Manager совпадают с файлами по ссылкам из методички.
 
 Все пять приложений собраны в режиме debug. На снимках показаны окна приложений в Robolectric на Android 14 при ширине экрана 411 dp.
 

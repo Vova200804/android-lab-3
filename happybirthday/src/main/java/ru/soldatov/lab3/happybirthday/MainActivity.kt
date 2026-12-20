@@ -4,7 +4,6 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -43,13 +42,12 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-private fun BirthdayCard(@DrawableRes background: Int = R.drawable.fireworks) {
+private fun BirthdayCard() {
     Surface(modifier = Modifier.fillMaxSize(), color = Color.White) {
         GreetingImage(
             message = stringResource(R.string.happy_birthday_text),
             from = stringResource(R.string.signature_text),
             modifier = Modifier.safeDrawingPadding().padding(8.dp),
-            background = background,
         )
     }
 }
@@ -59,12 +57,10 @@ fun GreetingImage(
     message: String,
     from: String,
     modifier: Modifier = Modifier,
-    @DrawableRes background: Int = R.drawable.fireworks,
 ) {
-    val image = painterResource(background)
     Box(modifier = modifier.fillMaxSize()) {
         Image(
-            painter = image,
+            painter = painterResource(R.drawable.fireworks),
             contentDescription = null,
             modifier = Modifier.matchParentSize(),
             contentScale = ContentScale.Crop,
@@ -105,10 +101,4 @@ fun GreetingText(message: String, from: String, modifier: Modifier = Modifier) {
 @Composable
 private fun BirthdayCardPreview() {
     MaterialTheme { BirthdayCard() }
-}
-
-@Preview(name = "Ресурс по ссылке", showBackground = true, widthDp = 412, heightDp = 850)
-@Composable
-private fun AndroidPartyPreview() {
-    MaterialTheme { BirthdayCard(background = R.drawable.androidparty) }
 }
