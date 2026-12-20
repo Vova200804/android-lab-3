@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">My Information</string>
+    <string name="surname">Солдатов</string>
+    <string name="given_name">Владимир Сергеевич</string>
+    <string name="field">Мобильная разработка</string>
+    <string name="language">Язык</string>
+    <string name="kotlin">Kotlin</string>
+    <string name="ui">Интерфейс</string>
+    <string name="compose">Jetpack Compose</string>
+    <string name="profile">GitHub</string>
+    <string name="handle">\@Vova200804</string>
+    <string name="profile_uri">https://github.com/Vova200804</string>
+    <string name="open_profile">Открыть профиль GitHub</string>
+    <string name="no_browser">Не удалось открыть ссылку в браузере</string>
+</resources>
