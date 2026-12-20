@@ -26,7 +26,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AlternateEmail
 import androidx.compose.material.icons.outlined.Code
 import androidx.compose.material.icons.outlined.Layers
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -60,11 +59,10 @@ class MainActivity : ComponentActivity() {
 
 private val Ink = Color(0xFF133E39)
 private val Accent = Color(0xFF08694E)
-private val Hairline = Color(0xFFBFDCD0)
 
 @Composable
 fun ProfileScreen(modifier: Modifier = Modifier) {
-    Surface(modifier = modifier.fillMaxSize(), color = Color(0xFFF0FAF5), contentColor = Ink) {
+    Surface(modifier = modifier.fillMaxSize(), color = Color.White, contentColor = Ink) {
         BoxWithConstraints(
             modifier = Modifier.safeDrawingPadding(),
             contentAlignment = Alignment.Center,
@@ -75,11 +73,11 @@ fun ProfileScreen(modifier: Modifier = Modifier) {
                     .fillMaxWidth()
                     .verticalScroll(rememberScrollState())
                     .heightIn(min = maxHeight)
-                    .padding(horizontal = 24.dp, vertical = 32.dp),
+                    .padding(horizontal = 16.dp, vertical = 24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.SpaceBetween,
             ) {
-                Spacer(Modifier.height(32.dp))
+                Spacer(Modifier.height(64.dp))
                 ProfileHeading()
                 ProfileDetails(Modifier.padding(top = 40.dp))
             }
@@ -93,24 +91,20 @@ private fun ProfileHeading() {
         Image(
             painter = painterResource(R.drawable.profile_mark),
             contentDescription = null,
-            modifier = Modifier.size(144.dp),
+            modifier = Modifier.size(120.dp),
         )
         Text(
-            text = stringResource(R.string.surname),
-            modifier = Modifier.padding(top = 20.dp),
-            style = MaterialTheme.typography.displaySmall,
-            fontWeight = FontWeight.Bold,
-        )
-        Text(
-            text = stringResource(R.string.given_name),
-            style = MaterialTheme.typography.headlineSmall,
+            text = stringResource(R.string.full_name),
+            modifier = Modifier.padding(top = 12.dp),
+            style = MaterialTheme.typography.headlineLarge,
             textAlign = TextAlign.Center,
         )
         Text(
             text = stringResource(R.string.field),
-            modifier = Modifier.padding(top = 12.dp),
+            modifier = Modifier.padding(top = 6.dp),
             color = Accent,
-            fontWeight = FontWeight.SemiBold,
+            fontSize = 20.sp,
+            fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
         )
     }
@@ -127,13 +121,6 @@ private fun ProfileDetails(modifier: Modifier = Modifier) {
             label = stringResource(R.string.language),
             value = stringResource(R.string.kotlin),
         )
-        HorizontalDivider(color = Hairline)
-        DetailRow(
-            icon = Icons.Outlined.Layers,
-            label = stringResource(R.string.ui),
-            value = stringResource(R.string.compose),
-        )
-        HorizontalDivider(color = Hairline)
         DetailRow(
             icon = Icons.Outlined.AlternateEmail,
             label = stringResource(R.string.profile),
@@ -146,6 +133,11 @@ private fun ProfileDetails(modifier: Modifier = Modifier) {
                 }
             },
         )
+        DetailRow(
+            icon = Icons.Outlined.Layers,
+            label = stringResource(R.string.ui),
+            value = stringResource(R.string.compose),
+        )
     }
 }
 
@@ -157,18 +149,17 @@ private fun DetailRow(
     modifier: Modifier = Modifier,
 ) {
     Row(
-        modifier = modifier.fillMaxWidth().padding(vertical = 16.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        modifier = modifier.heightIn(min = 48.dp),
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(imageVector = icon, contentDescription = null, tint = Accent)
-        Text(text = label, modifier = Modifier.weight(2f), color = Accent, fontSize = 14.sp)
-        Text(
-            text = value,
-            modifier = Modifier.weight(3f),
-            fontWeight = FontWeight.Medium,
-            textAlign = TextAlign.End,
+        Icon(
+            imageVector = icon,
+            contentDescription = label,
+            modifier = Modifier.size(28.dp),
+            tint = Accent,
         )
+        Text(text = value, fontSize = 16.sp)
     }
 }
 

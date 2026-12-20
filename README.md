@@ -6,11 +6,11 @@
 
 ## Happy Birthday
 
-На открытке поздравление для Сэма и подпись «From Vladimir». В `GreetingImage` контейнер `Box` накладывает текст на цветной фон. Режим `ContentScale.Crop` заполняет экран с сохранением пропорций, а `alpha = 0.5f` делает фон светлее.
+На открытке поздравление для Сэма и подпись «From Vladimir». В `GreetingImage` контейнер `Box` накладывает текст на изображение фейерверка. Режим `ContentScale.Crop` заполняет открытку с сохранением пропорций, а `alpha = 0.5f` делает фон светлее. Вокруг открытки и внутри неё оставлено по 8 dp.
 
-В `GreetingText` поздравление выровнено по центру, подпись прижата к правому краю. На широком экране размер шрифта составляет 100 sp, высота строки — 116 sp. На узком экране оба значения уменьшаются пропорционально ширине.
+В `GreetingText` поздравление выровнено по центру. Размер шрифта составляет 100 sp, высота строки — 116 sp. Подпись размером 36 sp выровнена по правому краю с отступом 16 dp.
 
-<img src="images/happybirthday.png" width="250" alt="Открытка Happy Birthday Sam с подписью From Vladimir на фоне со звёздами">
+<img src="images/happybirthday.png" width="250" alt="Открытка Happy Birthday Sam с подписью From Vladimir на фоне фейерверка">
 
 ## Compose Article
 
@@ -32,17 +32,19 @@
 
 ## My Information
 
-В центре визитки расположены векторная иллюстрация, ФИО и направление разработки. Внизу указаны язык Kotlin, библиотека Jetpack Compose и имя пользователя GitHub. Нажатие на строку GitHub открывает [профиль @Vova200804](https://github.com/Vova200804).
+В центре визитки расположены векторная иллюстрация, ФИО и выделенное жирным шрифтом направление разработки. Внизу три строки со значками. В них указаны язык Kotlin, [профиль @Vova200804](https://github.com/Vova200804) и библиотека Jetpack Compose. Нажатие на имя пользователя открывает его страницу на GitHub.
 
 <img src="images/myinformation.png" width="250" alt="Визитка Владимира Солдатова с указанием языка, библиотеки и профиля GitHub">
 
 ## Ресурсы
 
-Фон открытки взят из [Happy Birthday](https://github.com/google-developer-training/basic-android-kotlin-compose-birthday-card-app), иллюстрации статьи и экрана выполненных задач — из [Practice Problems](https://github.com/google-developer-training/basic-android-kotlin-compose-training-practice-problems). В соответствующих модулях в `src/main/assets/licenses` указаны источники и приложена лицензия Apache 2.0. Значок для визитки описан в `profile_mark.xml`.
+Для основного экрана в `fireworks.xml` нарисован векторный фейерверк по образцу на рисунке 2.32. По [ссылке из методички](https://drive.google.com/file/d/1kBYKnNL7aUch3JbD0FiIXSkf7ibQhmKg/view?usp=sharing) доступен другой фон со звёздами. Он сохранён в `drawable-nodpi/androidparty.png` и показан во втором предпросмотре `AndroidPartyPreview`.
+
+Исходный PNG открытки есть в проекте [Happy Birthday](https://github.com/google-developer-training/basic-android-kotlin-compose-birthday-card-app), а иллюстрации статьи и экрана выполненных задач — в [Practice Problems](https://github.com/google-developer-training/basic-android-kotlin-compose-training-practice-problems). В соответствующих модулях в `src/main/assets/licenses` указаны источники и приложена лицензия Apache 2.0. Значок для визитки описан в `profile_mark.xml`.
 
 ## Проверка
 
-Для всех пяти модулей проверены XML-файлы, соответствие пакетов настройкам Gradle и ссылки на строки и изображения из Kotlin. Все три PNG совпадают с файлами по ссылкам из методички. [Фон открытки](https://drive.google.com/file/d/1kBYKnNL7aUch3JbD0FiIXSkf7ibQhmKg/view?usp=sharing) сейчас содержит рисунок со звёздами. На рисунке 2.32 в методичке показан фейерверк.
+Для всех пяти модулей проверены XML-файлы, соответствие пакетов настройкам Gradle и ссылки на строки и изображения из Kotlin. Все три исходных PNG совпадают с файлами по ссылкам из методички.
 
 Все пять приложений собраны в режиме debug. На снимках показаны окна приложений в Robolectric на Android 14 при ширине экрана 411 dp.
 

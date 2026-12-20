@@ -4,10 +4,10 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -43,18 +43,25 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-private fun BirthdayCard() {
+private fun BirthdayCard(@DrawableRes background: Int = R.drawable.fireworks) {
     Surface(modifier = Modifier.fillMaxSize(), color = Color.White) {
         GreetingImage(
             message = stringResource(R.string.happy_birthday_text),
             from = stringResource(R.string.signature_text),
+            modifier = Modifier.safeDrawingPadding().padding(8.dp),
+            background = background,
         )
     }
 }
 
 @Composable
-fun GreetingImage(message: String, from: String, modifier: Modifier = Modifier) {
-    val image = painterResource(R.drawable.androidparty)
+fun GreetingImage(
+    message: String,
+    from: String,
+    modifier: Modifier = Modifier,
+    @DrawableRes background: Int = R.drawable.fireworks,
+) {
+    val image = painterResource(background)
     Box(modifier = modifier.fillMaxSize()) {
         Image(
             painter = image,
@@ -66,40 +73,42 @@ fun GreetingImage(message: String, from: String, modifier: Modifier = Modifier) 
         GreetingText(
             message = message,
             from = from,
-            modifier = Modifier.fillMaxSize().safeDrawingPadding().padding(8.dp),
+            modifier = Modifier.fillMaxSize().padding(8.dp),
         )
     }
 }
 
 @Composable
 fun GreetingText(message: String, from: String, modifier: Modifier = Modifier) {
-    BoxWithConstraints(modifier = modifier) {
-        // На узком экране слово Birthday должно помещаться в одну строку.
-        val scale = (maxWidth / 390.dp).coerceAtMost(1f)
-        Column(
-            modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.Center,
-        ) {
-            Text(
-                text = message,
-                modifier = Modifier.fillMaxWidth(),
-                fontSize = 100.sp * scale,
-                lineHeight = 116.sp * scale,
-                textAlign = TextAlign.Center,
-            )
-            Text(
-                text = from,
-                modifier = Modifier.align(Alignment.End).padding(16.dp),
-                fontSize = 36.sp,
-                lineHeight = 44.sp,
-                textAlign = TextAlign.End,
-            )
-        }
+    Column(
+        modifier = modifier.verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.Center,
+    ) {
+        Text(
+            text = message,
+            modifier = Modifier.fillMaxWidth(),
+            fontSize = 100.sp,
+            lineHeight = 116.sp,
+            textAlign = TextAlign.Center,
+        )
+        Text(
+            text = from,
+            modifier = Modifier.align(Alignment.End).padding(16.dp),
+            fontSize = 36.sp,
+            lineHeight = 44.sp,
+            textAlign = TextAlign.End,
+        )
     }
 }
 
-@Preview(showBackground = true, widthDp = 412, heightDp = 850)
+@Preview(name = "Рисунок 2.32", showBackground = true, widthDp = 392, heightDp = 824)
 @Composable
 private fun BirthdayCardPreview() {
     MaterialTheme { BirthdayCard() }
+}
+
+@Preview(name = "Ресурс по ссылке", showBackground = true, widthDp = 412, heightDp = 850)
+@Composable
+private fun AndroidPartyPreview() {
+    MaterialTheme { BirthdayCard(background = R.drawable.androidparty) }
 }
